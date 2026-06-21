@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>method chall</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Click six boxes to get flag</h1>
+  <div id="container">
+    <div class="box" data-index="0">GET</div>
+    <div class="box" data-index="1">POST</div>
+    <div class="box" data-index="2">PUT</div>
+    <div class="box" data-index="3">PATCH</div>
+    <div class="box" data-index="4">DELETE</div>
+    <div class="box" data-index="5">TRACE</div>
+  </div>
+  <p id="message"></p>
+  <script>
+    const boxes = document.querySelectorAll('.box');
+    const msg = document.getElementById('message');
+
+    boxes.forEach(box => {
+      box.addEventListener('click', () => {
+        box.classList.add('done');
+      });
+    });
+
+    async function pollState() {
+      try {
+        const res = await fetch('/state');
+        const state = await res.json();
+        state.forEach((v, i) => {
+          boxes[i].classList.toggle('done', v);
+        });
+        if (state.every(Boolean)) {
+          msg.textContent = 'Flag revealed at /interesting!';
+        }
+      } catch {}
+    }
+
+    setInterval(pollState, 1000);
+    pollState();
+  </script>
+</body>
+</html>
