@@ -6,7 +6,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const FLAG = process.env.FLAG || 'FLAG{method_master_2026}';
 
-const METHODS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'TRACE'];
+const METHODS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD'];
 
 app.use(session({
   secret: 'method-chall-secret-key',
@@ -21,7 +21,7 @@ app.use((req, res, next) => {
       return res.set('Allow', 'GET').sendStatus(204);
     }
     if (req.path === '/interesting') {
-      return res.set('Allow', 'TRACE').sendStatus(204);
+      return res.set('Allow', 'HEAD').sendStatus(204);
     }
   }
   next();
